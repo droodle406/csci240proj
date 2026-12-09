@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Regimental Database - Battles</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; }
+        table { border-collapse: collapse; margin-bottom: 1.5em; }
+        th, td { border: 1px solid #444; padding: 8px 14px; text-align: left; }
+        th { background-color: #333; color: white; }
+        tr:nth-child(even) { background-color: #eee; }
+        .msg { font-weight: bold; }
+        label { display: block; margin: 6px 0; }
+    </style>
+</head>
+<body>
+    <h1>Regimental Database</h1>
+    <h2>Battles</h2>
+    {% if message %}<p class="msg">{{ message }}</p>{% endif %}
+
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Leader</th><th>Date</th><th>Map</th><th>Rally</th></tr>
+        </thead>
+        <tbody>
+        {% for row in rows %}
+            <tr>
+                <td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td>
+                <td>{{ row[3] }}</td><td>{{ row[4] }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>Add a battle</h3>
+    <form method="get" action="/">
+        <label>Leader:
+            <select name="leader" required>
+                {% for l in leaders %}<option value="{{ l }}">{{ l }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>Date: <input type="date" name="battle_date" required></label>
+        <label>Map: <input type="text" name="map" maxlength="100" required></label>
+        <label>Rally: <input type="number" name="rally" required></label>
+        <button type="submit">Add battle</button>
+    </form>
+</body>
+</html>
