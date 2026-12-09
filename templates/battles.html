@@ -17,16 +17,24 @@
     <h1>Regimental Database</h1>
     <h2>Battles</h2>
     {% if message %}<p class="msg">{{ message }}</p>{% endif %}
+	<p><a href="/players">View players</a></p>
 
     <table>
         <thead>
-            <tr><th>ID</th><th>Leader</th><th>Date</th><th>Map</th><th>Rally</th></tr>
+            <tr><th>ID</th><th>Leader</th><th>Date</th><th>Map</th><th>Rally</th><th>Actions</th></tr>
         </thead>
         <tbody>
         {% for row in rows %}
             <tr>
-                <td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td>
+                <td><a href="/battle/{{ row[0] }}">{{ row[0] }}</a></td><td>{{ row[1] }}</td><td>{{ row[2] }}</td>
                 <td>{{ row[3] }}</td><td>{{ row[4] }}</td>
+		<td>
+    			<a href="/edit/{{ row[0] }}">Edit</a>
+    			<form method="post" action="/delete/{{ row[0] }}" style="display:inline"
+          			onsubmit="return confirm('Delete battle {{ row[0] }}?');">
+        			<button type="submit">Delete</button>
+    			</form>
+		</td>
             </tr>
         {% endfor %}
         </tbody>

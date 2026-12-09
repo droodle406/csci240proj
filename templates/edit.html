@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Regimental Database - Edit Battle</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; }
+        label { display: block; margin: 6px 0; }
+        .msg { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Regimental Database</h1>
+    <h2>Edit Battle {{ row[0] }}</h2>
+    {% if message %}<p class="msg">{{ message }}</p>{% endif %}
+    <form method="post" action="/edit/{{ row[0] }}">
+        <label>Leader:
+            <select name="leader" required>
+                {% for l in leaders %}
+                <option value="{{ l }}" {% if l == row[1] %}selected{% endif %}>{{ l }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Date: <input type="date" name="battle_date" value="{{ row[2] }}" required></label>
+        <label>Map: <input type="text" name="map" value="{{ row[3] }}" maxlength="100" required></label>
+        <label>Rally: <input type="number" name="rally" value="{{ row[4] }}" required></label>
+        <button type="submit">Save changes</button>
+        <a href="/">Cancel</a>
+    </form>
+</body>
+</html>

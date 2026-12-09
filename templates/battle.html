@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Battle {{ info[0] }}{% endblock %}
+{% block content %}
+<h2>Battle {{ info[0] }}</h2>
+<p>Leader: {{ info[1] }} | Date: {{ info[2] }} | Map: {{ info[3] }} | Rally: {{ info[4] }}</p>
+
+<h3>Players in this battle</h3>
+{% if rows %}
+<table>
+    <thead><tr><th>Player</th><th>Rank</th><th>Kills</th><th>Deaths</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+        <tr>
+            <td><a href="{{ url_for('player', username=r[0]) }}">{{ r[0] }}</a></td>
+            <td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No players recorded yet.</p>
+{% endif %}
+
+<h3>Add a player to this battle</h3>
+<form method="post" action="/battle/{{ info[0] }}">
+    <label>Player:
+        <select name="username" required>
+            {% for p in all_players %}<option value="{{ p }}">{{ p }}</option>{% endfor %}
+        </select>
+    </label>
+    <label>Kills: <input type="number" name="kills" min="0" required></label>
+    <label>Deaths: <input type="number" name="deaths" min="0" required></label>
+    <button type="submit">Add to battle</button>
+</form>
+{% endblock %}

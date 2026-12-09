@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ who[0] }}{% endblock %}
+{% block content %}
+<h2>Player: {{ who[0] }}</h2>
+<p>Timezone: {{ who[1] }} | Rank: {{ who[2] }}</p>
+
+<h3>Battles this player fought in</h3>
+{% if rows %}
+<table>
+    <thead><tr><th>Battle</th><th>Date</th><th>Map</th><th>Kills</th><th>Deaths</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+        <tr>
+            <td><a href="/battle/{{ r[0] }}">{{ r[0] }}</a></td>
+            <td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td><td>{{ r[4] }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No battles recorded yet.</p>
+{% endif %}
+
+<h3>Add this player to a battle</h3>
+<form method="post" action="{{ url_for('player', username=who[0]) }}">
+    <label>Battle:
+        <select name="battle_id" required>
+            {% for b in all_battles %}
+            <option value="{{ b[0] }}">{{ b[0] }} - {{ b[1] }} - {{ b[2] }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Kills: <input type="number" name="kills" min="0" required></label>
+    <label>Deaths: <input type="number" name="deaths" min="0" required></label>
+    <button type="submit">Add to battle</button>
+</form>
+{% endblock %}

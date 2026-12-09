@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Players{% endblock %}
+{% block content %}
+<h2>Players</h2>
+<p>Click a player to see the battles they fought in.</p>
+<table>
+    <thead><tr><th>Username</th><th>Timezone</th><th>Rank</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+        <tr>
+            <td><a href="{{ url_for('player', username=r[0]) }}">{{ r[0] }}</a></td>
+            <td>{{ r[1] }}</td><td>{{ r[2] }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
